@@ -3,184 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🎁 Mystery Box Challenge – Truth & Dare</title>
+  <title>🎁 Simple Mystery Box</title>
   <style>
     body {
-      font-family: 'Comic Sans MS', cursive, sans-serif;
+      font-family: 'Arial', sans-serif;
       text-align: center;
-      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-      min-height: 100vh;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-    h1 {
-      font-size: 2.5em;
-      margin-bottom: 10px;
-    }
-    h2 {
-      font-size: 1.2em;
-      margin-bottom: 40px;
-      color: #333;
+      background: #f0f8ff;
+      padding-top: 50px;
     }
     #box {
       width: 150px;
       height: 150px;
-      background: #ffd700;
-      border: 5px solid #ff8c00;
+      background: #ffcc00;
       border-radius: 15px;
       display: flex;
       justify-content: center;
       align-items: center;
       font-size: 2em;
       cursor: pointer;
-      transition: transform 0.3s;
-      margin-bottom: 20px;
+      margin: 0 auto;
+      transition: transform 0.2s;
     }
-    #box:hover {
-      transform: scale(1.1) rotate(10deg);
-    }
+    #box:hover { transform: scale(1.1); }
     #challenge {
-      font-size: 1.2em;
-      margin: 20px;
-      min-height: 50px;
-      color: #222;
-    }
-    .btn {
-      padding: 10px 20px;
-      margin: 10px;
-      font-size: 1em;
-      cursor: pointer;
-      border: none;
-      border-radius: 8px;
-      color: #fff;
-      background-color: #ff4500;
-      transition: background 0.3s;
-    }
-    .btn:hover {
-      background-color: #ff6347;
-    }
-    #points {
-      margin-top: 20px;
-      font-size: 1.2em;
-      color: #00008b;
-    }
-    #leaderboard {
       margin-top: 30px;
-      text-align: left;
-      max-width: 300px;
-    }
-    .leader-item {
-      background: #fff8dc;
-      margin: 5px 0;
-      padding: 5px 10px;
-      border-radius: 5px;
-      border: 1px solid #f0e68c;
+      font-size: 1.2em;
+      min-height: 50px;
     }
   </style>
 </head>
 <body>
-  <h1>🎁 Mystery Box Challenge – Truth & Dare!</h1>
-  <h2>Open a box and face your fate… or laugh trying!</h2>
 
+  <h1>🎁 Mystery Box – Truth or Dare</h1>
   <div id="box">🎁</div>
   <div id="challenge"></div>
 
-  <button id="didIt" class="btn">I Did It!</button>
-  <button id="refuse" class="btn">I Refuse!</button>
-
-  <div id="points">Your Points: 0</div>
-
-  <div id="leaderboard">
-    <h3>Leaderboard:</h3>
-    <div id="leaderItems"></div>
-  </div>
-
   <script>
-    const challenges = {
-      Truth: [
-        "What's the weirdest food you've ever eaten?",
-        "If you could be invisible for a day, what prank would you play?",
-        "What's your silliest dance move?",
-        "Who would you trade places with for a day?",
-        "What's the funniest nickname you've ever had?",
-        "Have you ever talked to a pet like it's a human?",
-        "What's your most embarrassing moment?",
-        "If you had a superpower, what would it be?",
-        "What's a song you secretly love?",
-        "What's the weirdest habit you have?"
-      ],
-      Dare: [
-        "Do 5 jumping jacks and shout 'I am awesome!'",
-        "Draw a funny mustache on your face (virtually or on paper).",
-        "Do your best animal impression for 10 seconds.",
-        "Sing the chorus of your favorite song loudly.",
-        "Speak in a silly accent for the next 2 minutes.",
-        "Try to balance a book on your head for 15 seconds.",
-        "Hop on one leg across the room.",
-        "Make the funniest face you can in 5 seconds.",
-        "Pretend to be a robot for 30 seconds.",
-        "Act out a scene from your favorite movie dramatically."
-      ]
-    };
+    const truths = [
+      "What's the weirdest food you've ever eaten?",
+      "If you could be invisible for a day, what prank would you play?",
+      "What's your silliest dance move?",
+      "Who would you trade places with for a day?",
+      "What's your funniest nickname?"
+    ];
 
-    let userPoints = 0;
-    let leaderboard = [];
+    const dares = [
+      "Do 5 jumping jacks!",
+      "Draw a funny mustache on your face!",
+      "Sing a song loudly!",
+      "Hop on one leg for 10 seconds!",
+      "Act like a robot for 15 seconds!"
+    ];
 
     const box = document.getElementById("box");
     const challengeDiv = document.getElementById("challenge");
-    const didItBtn = document.getElementById("didIt");
-    const refuseBtn = document.getElementById("refuse");
-    const pointsDiv = document.getElementById("points");
-    const leaderItemsDiv = document.getElementById("leaderItems");
-
-    let currentChallenge = "";
-    let currentType = "";
-
-    function randomChoice(array) {
-      return array[Math.floor(Math.random() * array.length)];
-    }
 
     box.addEventListener("click", () => {
-      currentType = Math.random() < 0.5 ? "Truth" : "Dare";
-      currentChallenge = randomChoice(challenges[currentType]);
-      challengeDiv.innerText = `${currentType}: ${currentChallenge}`;
-      box.innerText = "🎁 Opened!";
-      // small shake animation
-      box.style.transform = "rotate(-10deg)";
-      setTimeout(() => { box.style.transform = "rotate(10deg)"; }, 150);
-      setTimeout(() => { box.style.transform = "rotate(0deg)"; }, 300);
+      const isTruth = Math.random() < 0.5;
+      const challenge = isTruth 
+        ? truths[Math.floor(Math.random() * truths.length)] 
+        : dares[Math.floor(Math.random() * dares.length)];
+      challengeDiv.innerText = isTruth ? "Truth: " + challenge : "Dare: " + challenge;
     });
-
-    didItBtn.addEventListener("click", () => {
-      if (!currentChallenge) return;
-      let pointsEarned = Math.floor(Math.random() * 11) + 5; // 5-15 points
-      userPoints += pointsEarned;
-      pointsDiv.innerText = `Your Points: ${userPoints}`;
-      challengeDiv.innerText = `🎉 Awesome! You earned ${pointsEarned} points!`;
-      addToLeaderboard(`Completed ${currentType}: "${currentChallenge}" +${pointsEarned} pts`);
-      currentChallenge = "";
-      box.innerText = "🎁";
-    });
-
-    refuseBtn.addEventListener("click", () => {
-      if (!currentChallenge) return;
-      let pointsLost = Math.floor(Math.random() * 6) + 1; // 1-6 points
-      userPoints -= pointsLost;
-      pointsDiv.innerText = `Your Points: ${userPoints}`;
-      challengeDiv.innerText = `😢 You refused! Lost ${pointsLost} points. Don't be shy!`;
-      addToLeaderboard(`Refused ${currentType}: "${currentChallenge}" -${pointsLost} pts`);
-      currentChallenge = "";
-      box.innerText = "🎁";
-    });
-
-    function addToLeaderboard(text) {
-      leaderboard.unshift(text); // add to start
-      if (leaderboard.length > 5) leaderboard.pop(); // show last 5
-      leaderItemsDiv.innerHTML = leaderboard.map(item => `<div class="leader-item">${item}</div>`).join('');
-    }
   </script>
+
 </body>
-  </html>
+</html>
